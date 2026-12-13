@@ -10,5 +10,6 @@ workspace         index/staging   localrepo
 6.git status 
 7.git log
 8.git show commit-id
+9.git log 5
  
 
