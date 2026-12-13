@@ -1,0 +1,83 @@
+-----remount for Jenkins space issue------- 
+sudo mount -o remount,size=4G /tmp
+
+----------------------------------------
+----tomcat package set using yum----
+
+
+1.vi /etc/yum.repos.d/tomcat.repo  
+  
+name=Tomcat Repository
+baseurl=https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.124/bin/apache-tomcat-9.0.124.tar.gz
+enabled=1systemctl status tomcat9
+gpgcheck=1
+gpgkey=/etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023
+2.
+dnf clean all
+dnf makecache
+3.dnf install tomcat9 -y
+4.systemctl enable --now tomcat9
+5.
+-----------------------------
+---tomcat alredy installed but we add systemctl starts/stop/restart/ststus  tomcat----
+sudo vi /usr/lib/systemd/system/tomcat.service[Unit]
+Description=Apache Tomcat Server
+-----------------------------------------------
+----tomcat using systemctl start/stop set envorments----
+After=network.target
+
+
+
+
+[Service]
+Type=forking
+
+Environment="CATALINA_HOME=/usr/share/tomcat(directory name)"
+Environment="CATALINA_BASE=/var/lib/tomcat(directory name)"
+
+ExecStart=/usr/share/tomcat(directory name)/bin/startup.sh
+ExecStop=/usr/share/tomcat(directory name)/bin/shutdown.sh
+
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+sudo systemctl daemon-reload
+sudo systemctl enable tomcat
+sudo systemctl start tomcat
+----------------------------------------------------------
+----oracle java 8 (1.8) install in Jenkins or Linux server
+
+
+1.java 8 download from crome to ur windoes
+2.mv the java file form windoes to Linux
+3.scp -i chitturi.pem jdk-8u513-linux-x64.tar.gz ec2-user@54.91.114.227:/tmp/
+4.mv  jdk-8u513-linux-x64.tar.gz /opt
+5.tar -xvf jdk-8u513-linux-x64.tar.gz
+6.set java home path
+7.vim /etc/profile.d/java.sh
+   export JAVA_HOME=/opt/jdk1.8.0_513
+   export PATH=${JAVA_HOME}/bin:${PATH}
+  :wq!
+8.source java.sh
+9.after continue Jenkins job
+10.set the java in jenkens user
+11.goto Jenkins/managejenkins/tools/edit jdk
+   name=java 1.8
+   JAVA_HOME=/opt/jdk1.8.0_513
+   save and build it
+--------------------------------------------------------------------------------------------
+--------project structure using maven-------------------------------------------------------
+1.mvn archetype:generate
+  group id
+  mane
+  version
+  artifact
+  .....
+--------------------------------------------------------------------------------------------
+
+
