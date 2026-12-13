@@ -1,0 +1,14 @@
+      GIT-NOTES
+------git ------------------day 1 ---------------
+1.git bash download form the googe
+2.open git bash 
+3.git init(to insilize the local repo)
+workspace         index/staging   localrepo
+     git add filename      git commit -m "msg"  filename
+4.git add .
+5.git commit -m "msg " filename 
+6.git status 
+7.git log
+8.git show commit-id
+ 
+
